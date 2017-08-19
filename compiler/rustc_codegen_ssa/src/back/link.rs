@@ -2148,7 +2148,10 @@ fn add_rpath_args(
     // FIXME (#2397): At some point we want to rpath our guesses as to
     // where extern libraries might live, based on the
     // add_lib_search_paths
-    if sess.opts.cg.rpath {
+    // XXX: hacky hacky
+    let bootstrap = env::var("RUSTC_BOOTSTRAP").is_ok();
+    if !bootstrap && !sess.crt_static(None) &&
+    (sess.opts.cg.rpath || sess.target.options.need_rpath) {
         let libs = codegen_results
             .crate_info
             .used_crates
