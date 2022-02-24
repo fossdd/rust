@@ -1029,17 +1029,6 @@ class RustBuild(object):
             del env["CARGO_BUILD_TARGET"]
         env["CARGO_TARGET_DIR"] = build_dir
         env["RUSTC"] = self.rustc()
-        env["LD_LIBRARY_PATH"] = (
-            os.path.join(self.bin_root(), "lib") + (os.pathsep + env["LD_LIBRARY_PATH"])
-            if "LD_LIBRARY_PATH" in env
-            else ""
-        )
-        env["DYLD_LIBRARY_PATH"] = (
-            os.path.join(self.bin_root(), "lib")
-            + (os.pathsep + env["DYLD_LIBRARY_PATH"])
-            if "DYLD_LIBRARY_PATH" in env
-            else ""
-        )
         env["LIBRARY_PATH"] = (
             os.path.join(self.bin_root(), "lib") + (os.pathsep + env["LIBRARY_PATH"])
             if "LIBRARY_PATH" in env
