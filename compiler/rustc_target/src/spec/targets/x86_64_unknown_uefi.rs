@@ -29,6 +29,7 @@ pub(crate) fn target() -> Target {
     base.features = "-mmx,-sse,+soft-float".into();
     base.rustc_abi = Some(RustcAbi::X86Softfloat);
 
+    base.linker = Some("lld".into());
     Target {
         llvm_target: "x86_64-unknown-windows".into(),
         metadata: TargetMetadata {

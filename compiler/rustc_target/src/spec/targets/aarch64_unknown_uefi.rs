@@ -10,6 +10,7 @@ pub(crate) fn target() -> Target {
     base.add_pre_link_args(LinkerFlavor::Msvc(Lld::No), &["/machine:arm64"]);
     base.features = "+v8a".into();
 
+    base.linker = Some("lld".into());
     Target {
         llvm_target: "aarch64-unknown-windows".into(),
         metadata: TargetMetadata {
