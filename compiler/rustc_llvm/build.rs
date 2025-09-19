@@ -119,6 +119,8 @@ fn main() {
         return;
     }
 
+    println!("cargo:rustc-link-lib=ssp_nonshared");
+
     restore_library_path();
 
     let llvm_config =
